@@ -41,6 +41,8 @@ in
         name = config.networking.hostName;
         tokenFile = cfg.tokenFile;
         labels = [
+          "ubuntu-latest:docker://ubuntu:24.04"
+          "debian-latest:docker://debian:13"
           "debian-13:docker://debian:13"
           "debian-12:docker://debian:12"
           "ubuntu-24.04:docker://ubuntu:24.04"
