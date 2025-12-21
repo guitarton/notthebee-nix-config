@@ -12,7 +12,7 @@ jobs:
       - name: Add SSH agent
         run: |
           mkdir -p $HOME/.ssh
-          eval "$(ssh-agent -s)" && (echo "${secrets.SECRETS_REPOSITORY_PRIVATE_KEY}" | ssh-add -) && unset secrets.SECRETS_REPOSITORY_PRIVATE_KEY
+          eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
       - run: nix flake check --accept-flake-config
@@ -24,7 +24,7 @@ jobs:
       - name: Add SSH agent
         run: |
           mkdir -p $HOME/.ssh
-          eval "$(ssh-agent -s)" && (echo "${secrets.SECRETS_REPOSITORY_PRIVATE_KEY}" | ssh-add -) && unset secrets.SECRETS_REPOSITORY_PRIVATE_KEY
+          eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - uses: actions/checkout@v4
       - run: mkdir newreadme
       - run: (grep -B 99999 "BEGIN SERVICE LIST" README.md && nix eval --offline --raw --file bin/generateServicesTable.nix && grep -A 99999 "END SERVICE LIST" README.md) > newreadme/README.md
