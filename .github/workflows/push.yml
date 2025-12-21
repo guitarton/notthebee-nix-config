@@ -14,9 +14,9 @@ jobs:
           mkdir -p $HOME/.ssh
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - name: Install Nix
-        uses: https://$GITHUB_SERVER_URL/notthebee/nix-installer-action@v21
+        uses: https://git.notthebe.ee/notthebee/nix-installer-action@v21
       - name: Run the Magic Nix Cache
-        uses: https://$GITHUB_SERVER_URL/notthebee/magic-nix-cache-action@v13
+        uses: https://git.notthebe.ee/notthebee/magic-nix-cache-action@v13
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
       - run: nix flake check --accept-flake-config
@@ -29,11 +29,11 @@ jobs:
         run: |
           mkdir -p $HOME/.ssh
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
-      - uses: actions/checkout@v4
       - name: Install Nix
-        uses: https://$GITHUB_SERVER_URL/notthebee/nix-installer-action@v21
+        uses: https://git.notthebe.ee/notthebee/nix-installer-action@v21
       - name: Run the Magic Nix Cache
-        uses: https://$GITHUB_SERVER_URL/notthebee/magic-nix-cache-action@v13
+        uses: https://git.notthebe.ee/notthebee/magic-nix-cache-action@v13
+      - uses: actions/checkout@v4
       - run: mkdir newreadme
       - run: (grep -B 99999 "BEGIN SERVICE LIST" README.md && nix eval --offline --raw --file bin/generateServicesTable.nix && grep -A 99999 "END SERVICE LIST" README.md) > newreadme/README.md
       - uses: actions/upload-artifact@v4
