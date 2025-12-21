@@ -9,8 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Install SSH agent
-        run: apt update && apt install -y openssh-client
+      - name: Install SSH agent and Node
+        run: apt update && apt install -y openssh-client nodejs
       - name: Add SSH agent
         run: |
           mkdir -p $HOME/.ssh
@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
-      - name: Install SSH agent
-        run: apt update && apt install -y openssh-client
+      - name: Install SSH agent and Node
+        run: apt update && apt install -y openssh-client nodejs
       - name: Add SSH agent
         run: |
           mkdir -p $HOME/.ssh
