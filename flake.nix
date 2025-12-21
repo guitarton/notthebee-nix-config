@@ -62,7 +62,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     secrets = {
-      url = "git+ssh://git@github.com/notthebee/nix-private.git";
+      url = "git+ssh://forgejo@git.notthebe.ee/notthebee/nix-private.git";
       flake = false;
     };
     jovian = {

@@ -539,11 +539,11 @@
         "rev": "ffa5bede8ad73a0cbae4ed6ee462888c161e17f5",
         "revCount": 109,
         "type": "git",
-        "url": "ssh://git@github.com/notthebee/nix-private.git"
+        "url": "ssh://forgejo@git.notthebe.ee/notthebee/nix-private.git"
       },
       "original": {
         "type": "git",
-        "url": "ssh://git@github.com/notthebee/nix-private.git"
+        "url": "ssh://forgejo@git.notthebe.ee/notthebee/nix-private.git"
       }
     },
     "systems": {
