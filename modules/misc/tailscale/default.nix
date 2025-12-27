@@ -14,7 +14,7 @@
       let
         advertisedRoute =
           if lib.attrsets.hasAttrByPath [ config.networking.hostName ] config.homelab.networks.external then
-            config.homelab.networks.external.${config.networking.hostName}.address
+            config.homelab.networks.external.${config.networking.hostName}.v4.address
           else
             config.homelab.networks.local.lan.reservations.${config.networking.hostName}.Address;
       in

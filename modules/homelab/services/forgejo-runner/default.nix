@@ -41,13 +41,8 @@ in
         name = config.networking.hostName;
         tokenFile = cfg.tokenFile;
         labels = [
-          "nix:docker://nixos/nix:2.33.0"
-          "ubuntu-latest:docker://ubuntu:24.04"
-          "debian-latest:docker://debian:13"
-          "debian-13:docker://debian:13"
-          "debian-12:docker://debian:12"
-          "ubuntu-24.04:docker://ubuntu:24.04"
-          "ubuntu-22.04:docker://ubuntu:22.04"
+          "nix:docker://git.notthebe.ee/notthebee/nix-ci-builder:latest"
+          "debian-latest:docker://node:current-trixie"
         ];
       };
     };

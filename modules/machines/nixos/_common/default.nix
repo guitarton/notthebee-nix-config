@@ -7,18 +7,24 @@
 }:
 {
 
-  programs.ssh = {
-    knownHosts = {
-      "github.com".publicKey =
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl";
+  programs.ssh =
+    let
+      spencerAddress = lib.removeSuffix "/24" config.homelab.networks.external.spencer.v4.address;
+    in
+    {
+      knownHosts = {
+        "[${spencerAddress}]:69".publicKey =
+          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILWsWVmk8Zozdap4MlAe5rf7wfR3k3FaawnlUUclBENC";
+      };
+      extraConfig = ''
+        Host git.notthebe.ee
+          HostName ${spencerAddress}
+          IdentityFile /persist/ssh/ssh_host_ed25519_key
+          IdentitiesOnly yes
+          User forgejo
+          Port 69
+      '';
     };
-    extraConfig = ''
-      Host github.com
-        User git
-        IdentityFile /persist/ssh/ssh_host_ed25519_key
-        IdentitiesOnly yes
-    '';
-  };
 
   system.stateVersion = "22.11";
 
