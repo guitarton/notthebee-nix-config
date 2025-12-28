@@ -17,6 +17,8 @@ jobs:
         run: |
           mkdir -p $HOME/.ssh
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
+      - run: |
+          echo ${{ secrets.GIT_HOSTKEY }} >> .ssh/known_hosts
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
       - run: ${{ env.ATTIC }} login nix-config https://cache.notthebe.ee ${{ secrets.ATTIC_TOKEN }}
@@ -33,6 +35,8 @@ jobs:
         run: |
           mkdir -p $HOME/.ssh
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
+      - run: |
+          echo ${{ secrets.GIT_HOSTKEY }} >> .ssh/known_hosts
       - uses: actions/checkout@v4
       - run: mkdir newreadme
       - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
