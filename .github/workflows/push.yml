@@ -4,6 +4,9 @@ on:
   push:
   pull_request_review:
 
+env:
+  NIX: ". /home/notthebee/.nix-profile/etc/profile.d/nix.sh && nix"
+
 jobs:
   lint:
     runs-on: nix
@@ -15,7 +18,12 @@ jobs:
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
-      - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh && nix flake check --accept-flake-config
+      - run: attic login nix-config http://127.0.0.1:8080 ${{ secrets.ATTIC_TOKEN }}
+      - run: |
+          attic use nix-config
+          nohup attic watch-store nix-config &
+      - run: ${{ env.NIX }} flake check --accept-flake-config
+      - run: find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec attic push nix-config {} \;
 
   generate-readme:
     runs-on: nix
@@ -28,7 +36,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: mkdir newreadme
       - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
-      - run: (grep -B 99999 "BEGIN SERVICE LIST" README.md && nix eval --offline --raw --file bin/generateServicesTable.nix && grep -A 99999 "END SERVICE LIST" README.md) > newreadme/README.md
+      - run: attic login nix-config http://127.0.0.1:8080 ${{ secrets.ATTIC_TOKEN }}
+      - run: |
+          attic use nix-config
+          nohup attic watch-store nix-config &
+      - run: (grep -B 99999 "BEGIN SERVICE LIST" README.md && ${{ env.NIX }} eval --offline --raw --file bin/generateServicesTable.nix && grep -A 99999 "END SERVICE LIST" README.md) > newreadme/README.md
+      - run: find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec attic push nix-config {} \;
       - uses: actions/upload-artifact@v4
         with:
           name: new-readme

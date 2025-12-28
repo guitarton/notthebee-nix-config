@@ -16,6 +16,7 @@
         enable = true;
         forgejoUrl = config.homelab.services.forgejo.url;
         tokenFile = config.age.secrets.forgejoRunnerTokenSpencer.path;
+        atticTokenFile = config.age.secrets.atticTokenSpencer.path;
       };
       forgejo.enable = true;
       matrix = {

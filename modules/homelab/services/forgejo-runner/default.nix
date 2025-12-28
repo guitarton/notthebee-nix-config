@@ -30,9 +30,25 @@ in
         '''
       '';
     };
+    atticTokenFile = lib.mkOption {
+      type = lib.types.str;
+      example = lib.literalExpression ''
+        pkgs.writeText "token.txt" '''
+          ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64=foobar
+        '''
+      '';
+    };
   };
   config = lib.mkIf cfg.enable {
     virtualisation.podman.enable = true;
+    services.atticd = {
+      enable = true;
+      environmentFile = cfg.atticTokenFile;
+      settings = {
+        listen = "127.0.0.1:8080";
+        jwt = { };
+      };
+    };
     services.gitea-actions-runner = {
       package = pkgs.forgejo-runner;
       instances.default = {

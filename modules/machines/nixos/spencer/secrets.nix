@@ -20,6 +20,11 @@
       group = "gitea-runner";
       file = "${inputs.secrets}/forgejoRunnerTokenSpencer.age";
     };
+    atticTokenSpencer = {
+      owner = "atticd";
+      group = "atticd";
+      file = "${inputs.secrets}/atticTokenFile.age";
+    };
     smtpPassword = {
       owner = "notthebee";
       group = lib.mkForce "forgejo";
