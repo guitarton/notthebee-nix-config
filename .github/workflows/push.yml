@@ -19,7 +19,7 @@ jobs:
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
-      - run: ${{ env.ATTIC }} login nix-config http://127.0.0.1:8080 ${{ secrets.ATTIC_TOKEN }}
+      - run: ${{ env.ATTIC }} login nix-config http://git.notthebe.ee:8080 ${{ secrets.ATTIC_TOKEN }}
       - run: |
           ${{ env.ATTIC }} use nix-config
           nohup ${{ env.ATTIC }} watch-store nix-config &
@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: mkdir newreadme
       - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
-      - run: ${{ env.ATTIC }} login nix-config http://127.0.0.1:8080 ${{ secrets.ATTIC_TOKEN }}
+      - run: ${{ env.ATTIC }} login nix-config http://git.notthebe.ee:8080 ${{ secrets.ATTIC_TOKEN }}
       - run: |
           ${{ env.ATTIC }} use nix-config
           nohup ${{ env.ATTIC }} watch-store nix-config &
