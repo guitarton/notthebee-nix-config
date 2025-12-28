@@ -15,7 +15,8 @@ jobs:
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
-      - run: . .nix-profile/etc/profile.d/nix.sh && nix flake check --accept-flake-config
+      - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
+      - run: nix flake check --accept-flake-config
 
   generate-readme:
     runs-on: nix
@@ -27,7 +28,7 @@ jobs:
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - uses: actions/checkout@v4
       - run: mkdir newreadme
-      - run: . .nix-profile/etc/profile.d/nix.sh
+      - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
       - run: (grep -B 99999 "BEGIN SERVICE LIST" README.md && nix eval --offline --raw --file bin/generateServicesTable.nix && grep -A 99999 "END SERVICE LIST" README.md) > newreadme/README.md
       - uses: actions/upload-artifact@v4
         with:
