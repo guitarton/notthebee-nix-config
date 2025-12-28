@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
       - run: ${{ env.ATTIC }} login nix-config https://cache.notthebe.ee ${{ secrets.ATTIC_TOKEN }}
+      - run: ${{ env.ATTIC }} cache create nix-config || true
       - run: ${{ env.ATTIC }} use nix-config
       - run: ${{ env.NIX }} flake check --accept-flake-config
       - run: find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec ${{ env.ATTIC }} push nix-config {} \;
