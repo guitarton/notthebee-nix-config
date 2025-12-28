@@ -1,0 +1,31 @@
+---
+name: "Set up SSH for connecting to a private repo"
+description: "Configures SSH client to clone from a private repository"
+outputs: {}
+inputs:
+  ssh-key:
+    description: "Secret variable containing the SSH private key"
+    required: true
+  git-host:
+    description: "Git host to use for the SSH config"
+    required: true
+  git-hostkey:
+    description: "Secret variable containing the host key for the Git host"
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: "Add SSH key"
+      run: |
+        mkdir -p $HOME/.ssh
+        echo "${{ inputs.ssh-key }}" >> $HOME/.ssh/id_ed25519
+        chmod 600 $HOME/.ssh/id_ed25519
+    - name: "Create .ssh/config"
+      run: |
+        cat <<EOF >$HOME/.ssh/config
+        Host ${{ inputs.git-host }}
+          IdentityFile ~/.ssh/id_ed25519
+          IdentitiesOnly yes
+        EOF
+    - name: "Add host key"
+      run: echo ${{ inputs.git-hostkey }} >> $HOME/.ssh/known_hosts
