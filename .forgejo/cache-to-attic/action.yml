@@ -1,0 +1,17 @@
+name: "Cache all store paths to attic"
+description: "Caches all store paths under /nix/store to an Attic cache. The Attic client must be available on PATH."
+outputs: {}
+inputs:
+  attic-cache-name:
+    description: "Name of the attic cache"
+    default: nix-config
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: "Cache all store paths to Attic"
+      run: |
+        echo "Caching all store paths to Attic..."
+        . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
+        find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec attic push ${{ inputs.attic-cache-name }} {} \;
+        echo "Cached all paths successfully!"

@@ -4,13 +4,32 @@ on:
   schedule:
     - cron: "0 3 * * *"
 
+env:
+  NIX: ". /home/notthebee/.nix-profile/etc/profile.d/nix.sh && nix"
+  FORGEJO_HOST: git.notthebe.ee
+  ATTIC_HOST: cache.notthebe.ee
+
 jobs:
   update-flake-lock:
-    runs-on: ubuntu-latest
+    runs-on: nix
     environment: production
     steps:
-      - name: Merge
-        run: gh pr merge --auto "${{ steps.update.outputs.pull-request-number }}" --rebase
-        env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-        if: ${{ steps.update.outputs.pull-request-number != '' }}
+      - uses: actions/checkout@v4
+      - uses: ./.forgejo/set-up-ssh
+        with:
+          git-host: ${{ env.FORGEJO_HOST }}
+          ssh-key: ${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}
+          git-hostkey: ${{ secrets.GIT_HOSTKEY }}
+      - uses: ./.forgejo/setup-attic-cache
+        with:
+          attic-token: ${{ secrets.ATTIC_TOKEN }}
+          attic-url: https://${{ env.ATTIC_HOST }}
+      - name: "Update nix flake"
+        run: |
+          ${{ env.NIX }} flake update
+      - name: "Commit the new flake.lock"
+        run: |
+          git add flake.lock
+          git commit -m "chore: Update flake.lock"
+          git push origin main
+      - uses: ./.forgejo/cache-to-attic
