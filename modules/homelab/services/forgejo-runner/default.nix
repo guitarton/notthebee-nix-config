@@ -40,9 +40,22 @@ in
         url = "https://${cfg.forgejoUrl}";
         name = config.networking.hostName;
         tokenFile = cfg.tokenFile;
+        hostPackages = with pkgs; [
+          nodejs
+          buildah
+          fuse-overlayfs
+          bash
+          coreutils
+          curl
+          gawk
+          gitMinimal
+          gnused
+          wget
+        ];
         labels = [
           "nix:docker://git.notthebe.ee/notthebee/nix-ci-builder:latest"
           "debian-latest:docker://node:current-trixie"
+          "buildah:docker://quay.io/containers/buildah:latest"
         ];
       };
     };

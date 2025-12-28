@@ -117,8 +117,9 @@ in
           mail
           notes
           tasks
+          gpoddersync
+          uppush
           ;
-
       };
 
       settings = {

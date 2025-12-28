@@ -1,5 +1,12 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
+  networking.hosts =
+    let
+      spencerAddress = lib.removeSuffix "/24" config.homelab.networks.external.spencer.v4.address;
+    in
+    {
+      "${spencerAddress}" = [ config.homelab.services.forgejo.url ];
+    };
   homelab = {
     baseDomain = "notthebe.ee";
     cloudflare.dnsCredentialsFile = config.age.secrets.cloudflareDnsApiCredentialsNotthebee.path;

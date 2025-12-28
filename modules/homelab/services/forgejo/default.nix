@@ -1,6 +1,8 @@
 {
   lib,
   config,
+  pkgs,
+  inputs,
   ...
 }:
 let
@@ -37,6 +39,7 @@ in
   config = lib.mkIf cfg.enable {
     services.openssh.settings.AcceptEnv = "GIT_PROTOCOL";
     services.forgejo = {
+      package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.forgejo;
       enable = true;
       database.type = "postgres";
       lfs.enable = true;
@@ -68,6 +71,9 @@ in
       useACMEHost = hl.baseDomain;
       extraConfig = ''
         reverse_proxy http://127.0.0.1:${toString config.services.forgejo.settings.server.HTTP_PORT}
+        request_body {
+          max_size 10GB
+        }
       '';
     };
   };
