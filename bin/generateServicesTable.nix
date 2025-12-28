@@ -30,7 +30,7 @@ let
   allHostsServiceData =
     let
       homelabHostnames = builtins.filter (x: x != null) (
-        builtins.map (hostname: if (hlServices hostname) and then hostname else null) (
+        builtins.map (hostname: if hlServices hostname then hostname else null) (
           builtins.attrNames nixosConfigurations
         )
       );
