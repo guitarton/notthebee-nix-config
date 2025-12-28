@@ -32,7 +32,7 @@ jobs:
       - run: ${{ env.ATTIC }} cache create nix-config || true
       - run: ${{ env.ATTIC }} use nix-config
       - run: ${{ env.NIX }} flake check --accept-flake-config
-      - run: find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec ${{ env.ATTIC }} push nix-config {} \;
+      - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh && find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec attic push nix-config {} \;
 
   generate-readme:
     runs-on: nix
@@ -52,7 +52,7 @@ jobs:
           ${{ env.ATTIC }} use nix-config
           nohup ${{ env.ATTIC }} watch-store nix-config &
       - run: (grep -B 99999 "BEGIN SERVICE LIST" README.md && ${{ env.NIX }} eval --offline --raw --file bin/generateServicesTable.nix && grep -A 99999 "END SERVICE LIST" README.md) > newreadme/README.md
-      - run: find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec ${{ env.ATTIC }} push nix-config {} \;
+      - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh && find /nix/store -mindepth 1 -maxdepth 1 -type d -not -name '.*' -exec attic push nix-config {} \;
       - uses: actions/upload-artifact@v4
         with:
           name: new-readme
