@@ -15,8 +15,7 @@ jobs:
           eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
-      - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
-      - run: nix flake check --accept-flake-config
+      - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh && nix flake check --accept-flake-config
 
   generate-readme:
     runs-on: nix
