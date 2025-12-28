@@ -5,7 +5,10 @@
       spencerAddress = lib.removeSuffix "/24" config.homelab.networks.external.spencer.v4.address;
     in
     {
-      "${spencerAddress}" = [ config.homelab.services.forgejo.url ];
+      "${spencerAddress}" = [
+        config.homelab.services.forgejo.url
+        config.homelab.services.forgejo-runner.atticUrl
+      ];
     };
   homelab = {
     baseDomain = "notthebe.ee";
