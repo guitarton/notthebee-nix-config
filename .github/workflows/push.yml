@@ -7,21 +7,28 @@ on:
 env:
   NIX: ". /home/notthebee/.nix-profile/etc/profile.d/nix.sh && nix"
   ATTIC: ". /home/notthebee/.nix-profile/etc/profile.d/nix.sh && attic"
+  FORGEJO_HOST: git.notthebe.ee
+  ATTIC_HOST: cache.notthebe.ee
 
 jobs:
   lint:
     runs-on: nix
     environment: production
     steps:
-      - name: Add SSH agent
+      - name: Add SSH key and known host
         run: |
           mkdir -p $HOME/.ssh
-          eval "$(ssh-agent -s)" && (echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" | ssh-add -)
-      - run: |
+          echo "${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}" >> $HOME/.ssh/id_ed25519
+          cat <<EOF >$HOME/.ssh/config
+          Host ${{ env.FORGEJO_HOST }}
+            IdentityFile ~/.ssh/id_ed25519
+            IdentitiesOnly yes
+          EOF
+          chmod 600 $HOME/.ssh/id_ed25519
           echo ${{ secrets.GIT_HOSTKEY }} >> $HOME/.ssh/known_hosts
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
-      - run: ${{ env.ATTIC }} login nix-config https://cache.notthebe.ee ${{ secrets.ATTIC_TOKEN }}
+      - run: ${{ env.ATTIC }} login nix-config https://${{ env.ATTIC_HOST }} ${{ secrets.ATTIC_TOKEN }}
       - run: ${{ env.ATTIC }} cache create nix-config || true
       - run: ${{ env.ATTIC }} use nix-config
       - run: ${{ env.NIX }} flake check --accept-flake-config
@@ -40,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: mkdir newreadme
       - run: . /home/notthebee/.nix-profile/etc/profile.d/nix.sh
-      - run: ${{ env.ATTIC }} login nix-config https://cache.notthebe.ee ${{ secrets.ATTIC_TOKEN }}
+      - run: ${{ env.ATTIC }} login nix-config https://${{ env.ATTIC_HOST }} ${{ secrets.ATTIC_TOKEN }}
       - run: |
           ${{ env.ATTIC }} use nix-config
           nohup ${{ env.ATTIC }} watch-store nix-config &
