@@ -1,4 +1,4 @@
-name: update-flake-lock
+name: Update flake.lock
 on:
   workflow_dispatch:
   schedule:
@@ -29,7 +29,9 @@ jobs:
           ${{ env.NIX }} flake update
       - name: "Commit the new flake.lock"
         run: |
+          git config user.name forgejo-actions
+          git config user.email forgejo@git.notthebe.ee
           git add flake.lock
-          git commit -m "chore: Update flake.lock"
+          git diff-index --quiet HEAD || git commit -m "chore: Update flake.lock"
           git push origin main
       - uses: ./.forgejo/cache-to-attic

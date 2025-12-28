@@ -84,6 +84,9 @@ in
           gnused
           wget
         ];
+        settings = {
+          runner.capacity = 2;
+        };
         labels = [
           "nix:docker://git.notthebe.ee/notthebee/nix-ci-builder:latest"
           "debian-latest:docker://node:current-trixie"
