@@ -6,9 +6,7 @@
 let
   networks = config.homelab.networks.local;
   internalInterfaces = lib.attrsets.mapAttrsToList (_: val: val.interface) networks;
-  dhcpLeases =
-    x:
-    lib.attrsets.mapAttrsToList (_: value: value) networks.${x}.reservations;
+  dhcpLeases = x: lib.attrsets.mapAttrsToList (_: value: value) networks.${x}.reservations;
   dnsCfg = x: {
     DNS = (
       lib.lists.remove null [
