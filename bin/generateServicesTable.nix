@@ -2,6 +2,7 @@ with builtins.getFlake (toString ../.);
 let
   lib = import <nixpkgs/lib>;
   hl = hostname: nixosConfigurations.${hostname}.config.homelab;
+  hlServices = hostname: nixosConfigurations.${hostname}.config.homelab.services.enable;
   enabledHomepageServices =
     let
       services = hostname: builtins.filter (x: x != "enable") (builtins.attrNames (hl hostname).services);
@@ -29,7 +30,7 @@ let
   allHostsServiceData =
     let
       homelabHostnames = builtins.filter (x: x != null) (
-        builtins.map (hostname: if (hl hostname).enable then hostname else null) (
+        builtins.map (hostname: if (hlServices hostname) and then hostname else null) (
           builtins.attrNames nixosConfigurations
         )
       );

@@ -533,11 +533,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1766915615,
-        "narHash": "sha256-IW3bxLolEOydOzZ5myQp/eLxqW03JS17IKVl2jxLYME=",
+        "lastModified": 1766946037,
+        "narHash": "sha256-oikqf8o73B3bFEzdtCFyv8GVfwlh7PeM/dbEhk1rt2M=",
         "ref": "refs/heads/main",
-        "rev": "9744b43ae4ca81f2fe27c7a6853a506e73ce8e94",
-        "revCount": 110,
+        "rev": "711b68bf88a7c5218f13a2b5bbebeadc7dc59f0a",
+        "revCount": 111,
         "type": "git",
         "url": "ssh://forgejo@git.notthebe.ee:69/notthebee/nix-private.git"
       },

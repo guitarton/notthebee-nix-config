@@ -13,7 +13,6 @@ in
     enable = true;
     apiKeyFile = config.age.secrets.cloudflareFirewallApiKey.path;
     zoneId = "5a125e72bca5869bfb929db157d89d96";
-
   };
   homelab = {
     enable = true;
@@ -25,6 +24,10 @@ in
       slow = "/mnt/mergerfs_slow";
       fast = "/mnt/cache";
       merged = "/mnt/user";
+    };
+    frp = {
+      enable = true;
+      tokenFile = config.age.secrets.frpToken.path;
     };
     samba = {
       enable = true;
@@ -74,10 +77,6 @@ in
       keycloak = {
         enable = true;
         dbPasswordFile = config.age.secrets.keycloakDbPasswordFile.path;
-        cloudflared = {
-          tunnelId = "06b27fd2-4cb9-42e5-9d79-f4c4c44ca0c6";
-          credentialsFile = config.age.secrets.keycloakCloudflared.path;
-        };
       };
       radicale = {
         enable = true;
@@ -141,10 +140,6 @@ in
         admin = {
           username = "notthebee";
           passwordFile = config.age.secrets.nextcloudAdminPassword.path;
-        };
-        cloudflared = {
-          tunnelId = "cc246d42-a03d-41d4-97e2-48aa15d47297";
-          credentialsFile = config.age.secrets.nextcloudCloudflared.path;
         };
       };
       vaultwarden = {
