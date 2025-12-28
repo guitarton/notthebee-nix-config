@@ -14,12 +14,12 @@ jobs:
     runs-on: nix
     environment: production
     steps:
+      - uses: actions/checkout@v4
       - uses: ./.forgejo/set-up-ssh
         with:
           git-host: ${{ env.FORGEJO_HOST }}
           ssh-key: ${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}
           git-hostkey: ${{ secrets.GIT_HOSTKEY }}
-      - uses: actions/checkout@v4
       - run: git config --global --add safe.directory "${PWD}"
       - uses: ./.forgejo/setup-attic-cache
         with:
@@ -31,12 +31,12 @@ jobs:
     runs-on: nix
     environment: production
     steps:
+      - uses: actions/checkout@v4
       - uses: ./.forgejo/set-up-ssh
         with:
           git-host: ${{ env.FORGEJO_HOST }}
           ssh-key: ${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}
           git-hostkey: ${{ secrets.GIT_HOSTKEY }}
-      - uses: actions/checkout@v4
       - run: mkdir newreadme
       - uses: ./.forgejo/setup-attic-cache
         with:
