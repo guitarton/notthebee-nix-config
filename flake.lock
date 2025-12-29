@@ -256,17 +256,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1759050207,
-        "narHash": "sha256-WnEKYqj0xs92DZscGVMmLytHOQlUWg3ZtZRdgCoTgQw=",
+        "lastModified": 1764960373,
+        "narHash": "sha256-wCqknTb1g3isa7/PAHvPmPf+M4n+V8FL+TEM+4A0HyU=",
         "ref": "refs/heads/main",
-        "rev": "0c73e0ed98e7bb3f6854bab9505e79a7f61654bd",
+        "rev": "429b7b76f924a26cf5730afb501f09a5600b26bf",
         "revCount": 10,
         "type": "git",
-        "url": "https://git.notthebe.ee/notthebee/AutoASPM"
+        "url": "https://git.notthebe.ee/notthebee/invoiceplane-nixos"
       },
       "original": {
         "type": "git",
-        "url": "https://git.notthebe.ee/notthebee/AutoASPM"
+        "url": "https://git.notthebe.ee/notthebee/invoiceplane-nixos"
       }
     },
     "ixx": {

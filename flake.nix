@@ -13,7 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     invoiceplane = {
-      url = "git+https://git.notthebe.ee/notthebee/AutoASPM";
+      url = "git+https://git.notthebe.ee/notthebee/invoiceplane-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {

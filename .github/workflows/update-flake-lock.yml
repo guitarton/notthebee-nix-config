@@ -5,7 +5,6 @@ on:
     - cron: "0 3 * * *"
 
 env:
-  NIX: ". /home/notthebee/.nix-profile/etc/profile.d/nix.sh && nix"
   FORGEJO_HOST: git.notthebe.ee
   ATTIC_HOST: cache.notthebe.ee
 
@@ -15,18 +14,19 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.forgejo/set-up-ssh
+      - name: Set up SSH
+        uses: ${{ env.FORGEJO_HOST }}/actions/set-up-ssh
         with:
           git-host: ${{ env.FORGEJO_HOST }}
           ssh-key: ${{ secrets.SECRETS_REPOSITORY_PRIVATE_KEY }}
           git-hostkey: ${{ secrets.GIT_HOSTKEY }}
-      - uses: ./.forgejo/setup-attic-cache
+      - uses: ${{ env.FORGEJO_HOST }}/actions/setup-attic-cache
         with:
           attic-token: ${{ secrets.ATTIC_TOKEN }}
           attic-url: https://${{ env.ATTIC_HOST }}
       - name: "Update nix flake"
         run: |
-          ${{ env.NIX }} flake update
+          nix flake update
       - name: "Commit and push the new flake.lock"
         run: |
           git config user.name forgejo-actions
@@ -34,4 +34,4 @@ jobs:
           git add flake.lock
           git diff-index --quiet HEAD || git commit -m "chore: Update flake.lock"
           git push origin main
-      - uses: ./.forgejo/cache-to-attic
+      - uses: ${{ env.FORGEJO_HOST }}/actions/cache-to-attic
