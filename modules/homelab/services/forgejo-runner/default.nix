@@ -23,6 +23,12 @@ in
       type = lib.types.str;
       example = "git.foo.bar";
     };
+    monitoredServices = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [
+        "gitea-runner-default"
+      ];
+    };
     tokenFile = lib.mkOption {
       type = lib.types.str;
       example = lib.literalExpression ''

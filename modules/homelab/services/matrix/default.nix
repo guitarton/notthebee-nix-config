@@ -14,6 +14,12 @@ in
     enable = lib.mkEnableOption {
       description = "Enable ${service}";
     };
+    monitoredServices = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [
+        "matrix-synapse"
+      ];
+    };
     url = lib.mkOption {
       type = lib.types.str;
       default = "chat.${hl.baseDomain}";

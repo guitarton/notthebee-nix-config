@@ -7,8 +7,7 @@
 let
   enabledNixosServices = lib.attrsets.mapAttrsToList (name: _value: name) (
     lib.attrsets.filterAttrs (
-      name: value:
-      value != "enable" && name != "backup" && value ? configDir && value ? enable && value.enable
+      name: value: value != "enable" && name != "backup" && value ? enable && value.enable
     ) config.homelab.services
   );
   monitoredServices = lib.lists.flatten (
@@ -92,7 +91,7 @@ let
     function get_service_status() {
       if systemctl is-failed "$1" | grep -q 'failed'; then
         printf "$RED• $ENDCOLOR%-50s $RED[failed]$ENDCOLOR\n" "$1"
-      elif systemctl is-failed "$1" | grep -q 'active'; then
+      elif systemctl is-failed "$1" | grep -xq 'active'; then
         printf "$GREEN• $ENDCOLOR%-50s $GREEN[active]$ENDCOLOR\n" "$1"
       else
         printf "$YELLOW• $ENDCOLOR%-50s $YELLOW[unknown]$ENDCOLOR\n" "$1"
