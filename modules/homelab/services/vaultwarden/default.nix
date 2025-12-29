@@ -2,7 +2,6 @@
 let
   service = "vaultwarden";
   cfg = config.homelab.services.${service};
-  homelab = config.homelab;
 in
 {
   options.homelab.services.${service} = {
@@ -15,19 +14,7 @@ in
     };
     url = lib.mkOption {
       type = lib.types.str;
-      default = "pass.${homelab.baseDomain}";
-    };
-    cloudflared.credentialsFile = lib.mkOption {
-      type = lib.types.str;
-      example = lib.literalExpression ''
-        pkgs.writeText "cloudflare-credentials.json" '''
-        {"AccountTag":"secret"."TunnelSecret":"secret","TunnelID":"secret"}
-        '''
-      '';
-    };
-    cloudflared.tunnelId = lib.mkOption {
-      type = lib.types.str;
-      example = "00000000-0000-0000-0000-000000000000";
+      default = "pass.goose.party";
     };
     homepage.name = lib.mkOption {
       type = lib.types.str;
@@ -45,41 +32,66 @@ in
       type = lib.types.str;
       default = "Services";
     };
-  };
-  config = lib.mkIf cfg.enable {
-    services = {
-      fail2ban-cloudflare = lib.mkIf config.services.fail2ban-cloudflare.enable {
-        jails = {
-          vaultwarden = {
-            serviceName = "vaultwarden";
-            failRegex = "^.*Username or password is incorrect. Try again. IP: <HOST>. Username: <F-USER>.*</F-USER>.$";
-          };
-        };
-      };
-      ${service} = {
-        enable = true;
-        config = {
-          DOMAIN = "https://${cfg.url}";
-          SIGNUPS_ALLOWED = false;
-          ROCKET_ADDRESS = "127.0.0.1";
-          ROCKET_PORT = 8222;
-          EXTENDED_LOGGING = true;
-          LOG_LEVEL = "warn";
-          IP_HEADER = "CF-Connecting-IP";
-        };
-      };
-      cloudflared = {
-        enable = true;
-        tunnels.${cfg.cloudflared.tunnelId} = {
-          credentialsFile = cfg.cloudflared.credentialsFile;
-          edgeIPVersion = "auto";
-          default = "http_status:404";
-          ingress."${cfg.url}".service = "http://${config.services.${service}.config.ROCKET_ADDRESS}:${
-            toString config.services.${service}.config.ROCKET_PORT
-          }";
-        };
-      };
+    role = lib.mkOption {
+      type = lib.types.enum [
+        "client"
+        "server"
+      ];
+      default = "client";
     };
   };
+  config =
+    let
+      mkIfElse =
+        p: yes: no:
+        lib.mkMerge [
+          (lib.mkIf p yes)
+          (lib.mkIf (!p) no)
+        ];
+    in
+    mkIfElse (cfg.role == "client")
+      (lib.mkIf cfg.enable {
+        services = {
+          fail2ban-cloudflare = lib.mkIf config.services.fail2ban-cloudflare.enable {
+            jails = {
+              vaultwarden = {
+                serviceName = "vaultwarden";
+                failRegex = "^.*Username or password is incorrect. Try again. IP: <HOST>. Username: <F-USER>.*</F-USER>.$";
+              };
+            };
+          };
+          ${service} = {
+            enable = true;
+            config = {
+              DOMAIN = "https://${cfg.url}";
+              SIGNUPS_ALLOWED = false;
+              ROCKET_ADDRESS = "127.0.0.1";
+              ROCKET_PORT = 8222;
+              EXTENDED_LOGGING = true;
+              LOG_LEVEL = "warn";
+              IP_HEADER = "CF-Connecting-IP";
+            };
+          };
+          frp.settings.proxies = [
+            {
+              name = service;
+              type = "tcp";
+              localIP = config.services.${service}.config.ROCKET_ADDRESS;
+              localPort = config.services.${service}.config.ROCKET_PORT;
+              remotePort = config.services.${service}.config.ROCKET_PORT;
+            }
+          ];
+        };
+      })
+      {
+        services.caddy.virtualHosts."${cfg.url}" = {
+          useACMEHost = "goose.party";
+          extraConfig = ''
+            reverse_proxy http://${config.services.${service}.config.ROCKET_ADDRESS}:${
+              toString config.services.${service}.config.ROCKET_PORT
+            }
+          '';
+        };
+      };
 
 }

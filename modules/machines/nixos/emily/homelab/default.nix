@@ -77,6 +77,7 @@ in
       keycloak = {
         enable = true;
         dbPasswordFile = config.age.secrets.keycloakDbPasswordFile.path;
+        oauth2ProxyEnvFile = config.age.secrets.oauth2ProxyEnvFile.path;
       };
       radicale = {
         enable = true;
@@ -144,33 +145,17 @@ in
       };
       vaultwarden = {
         enable = true;
-        cloudflared = {
-          tunnelId = "3bcbbc74-3667-4504-9258-f272ce006a18";
-          credentialsFile = config.age.secrets.vaultwardenCloudflared.path;
-        };
       };
       microbin = {
         enable = true;
-        cloudflared = {
-          tunnelId = "216d72b6-6b2b-412f-90bc-1a44c1264871";
-          credentialsFile = config.age.secrets.microbinCloudflared.path;
-        };
       };
       miniflux = {
         enable = true;
-        cloudflared = {
-          tunnelId = "9b2cac61-a439-4b1f-a979-f8519ea00e58";
-          credentialsFile = config.age.secrets.minifluxCloudflared.path;
-        };
         adminCredentialsFile = config.age.secrets.minifluxAdminPassword.path;
       };
       navidrome = {
         enable = true;
         environmentFile = config.age.secrets.navidromeEnv.path;
-        cloudflared = {
-          tunnelId = "dc669277-8528-4a25-bacb-b844a262de17";
-          credentialsFile = config.age.secrets.navidromeCloudflared.path;
-        };
       };
       audiobookshelf.enable = true;
       deluge.enable = true;

@@ -23,7 +23,7 @@ in
     };
     url = lib.mkOption {
       type = lib.types.str;
-      default = "music.${hl.baseDomain}";
+      default = "music.goose.party";
     };
     environmentFile = lib.mkOption {
       type = lib.types.path;
@@ -50,45 +50,59 @@ in
       type = lib.types.str;
       default = "Media";
     };
-    cloudflared.credentialsFile = lib.mkOption {
-      type = lib.types.str;
-      example = lib.literalExpression ''
-        pkgs.writeText "cloudflare-credentials.json" '''
-        {"AccountTag":"secret"."TunnelSecret":"secret","TunnelID":"secret"}
-        '''
-      '';
-    };
-    cloudflared.tunnelId = lib.mkOption {
-      type = lib.types.str;
-      example = "00000000-0000-0000-0000-000000000000";
+    role = lib.mkOption {
+      type = lib.types.enum [
+        "client"
+        "server"
+      ];
+      default = "client";
     };
   };
-  config = lib.mkIf cfg.enable {
-    systemd.tmpfiles.rules = [
-      "d ${cfg.musicDir} 0775 ${hl.user} ${hl.group} - -"
-    ];
-    systemd.services.navidrome.serviceConfig.EnvironmentFile = lib.mkIf (
-      cfg.environmentFile != null
-    ) cfg.environmentFile;
-    services.${service} = {
-      enable = true;
-      user = hl.user;
-      group = hl.group;
-      settings = {
-        MusicFolder = "${cfg.musicDir}";
-        DefaultDownsamplingFormat = "aac";
+  config =
+    let
+      mkIfElse =
+        p: yes: no:
+        lib.mkMerge [
+          (lib.mkIf p yes)
+          (lib.mkIf (!p) no)
+        ];
+    in
+    mkIfElse (cfg.role == "client")
+      (lib.mkIf cfg.enable {
+        systemd.tmpfiles.rules = [
+          "d ${cfg.musicDir} 0775 ${hl.user} ${hl.group} - -"
+        ];
+        systemd.services.navidrome.serviceConfig.EnvironmentFile = lib.mkIf (
+          cfg.environmentFile != null
+        ) cfg.environmentFile;
+        services.${service} = {
+          enable = true;
+          user = hl.user;
+          group = hl.group;
+          settings = {
+            MusicFolder = "${cfg.musicDir}";
+            DefaultDownsamplingFormat = "aac";
+          };
+        };
+        services.frp.settings.proxies = [
+          {
+            name = service;
+            type = "tcp";
+            localIP = config.services.${service}.settings.Address;
+            localPort = config.services.${service}.settings.Port;
+            remotePort = config.services.${service}.settings.Port;
+          }
+        ];
+      })
+      # server
+      {
+        services.caddy.virtualHosts."${cfg.url}" = {
+          useACMEHost = "goose.party";
+          extraConfig = ''
+            reverse_proxy http://${config.services.${service}.settings.Address}:${
+              toString config.services.${service}.settings.Port
+            }
+          '';
+        };
       };
-    };
-    services.cloudflared = {
-      enable = true;
-      tunnels.${cfg.cloudflared.tunnelId} = {
-        edgeIPVersion = "auto";
-        credentialsFile = cfg.cloudflared.credentialsFile;
-        default = "http_status:404";
-        ingress."${cfg.url}".service = "http://${config.services.${service}.settings.Address}:${
-          toString config.services.${service}.settings.Port
-        }";
-      };
-    };
-  };
 }

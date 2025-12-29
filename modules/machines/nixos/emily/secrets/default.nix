@@ -32,5 +32,10 @@
       file = "${inputs.secrets}/resticPassword.age";
       owner = "restic";
     };
+    oauth2ProxyEnvFile = {
+      file = "${inputs.secrets}/oauth2ProxyEnvFile.age";
+      owner = "oauth2-proxy";
+      group = "oauth2-proxy";
+    };
   };
 }

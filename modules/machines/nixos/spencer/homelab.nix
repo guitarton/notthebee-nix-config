@@ -35,12 +35,12 @@
     };
     services = {
       enable = true;
-      keycloak = {
-        role = "server";
-      };
-      nextcloud = {
-        role = "server";
-      };
+      keycloak.role = "server";
+      nextcloud.role = "server";
+      navidrome.role = "server";
+      miniflux.role = "server";
+      microbin.role = "server";
+      vaultwarden.role = "server";
       forgejo-runner = {
         enable = true;
         forgejoUrl = config.homelab.services.forgejo.url;

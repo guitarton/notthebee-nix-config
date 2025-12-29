@@ -17,7 +17,6 @@ let
   };
   service = "microbin";
   cfg = config.homelab.services.${service};
-  homelab = config.homelab;
 in
 {
   options.homelab.services.${service} = {
@@ -30,7 +29,7 @@ in
     };
     url = lib.mkOption {
       type = lib.types.str;
-      default = "bin.${homelab.baseDomain}";
+      default = "bin.goose.party";
     };
     passwordFile = lib.mkOption {
       default = "";
@@ -42,18 +41,6 @@ in
           MICROBIN_UPLOADER_PASSWORD
         '''
       '';
-    };
-    cloudflared.credentialsFile = lib.mkOption {
-      type = lib.types.str;
-      example = lib.literalExpression ''
-        pkgs.writeText "cloudflare-credentials.json" '''
-        {"AccountTag":"secret"."TunnelSecret":"secret","TunnelID":"secret"}
-        '''
-      '';
-    };
-    cloudflared.tunnelId = lib.mkOption {
-      type = lib.types.str;
-      example = "00000000-0000-0000-0000-000000000000";
     };
     homepage.name = lib.mkOption {
       type = lib.types.str;
@@ -71,53 +58,94 @@ in
       type = lib.types.str;
       default = "Services";
     };
-  };
-  config = lib.mkIf cfg.enable {
-    nixpkgs.overlays = with pkgs; [
-      (_final: prev: {
-        microbin = prev.microbin.overrideAttrs (
-          _finalAttrs: _previousAttrs: {
-            postPatch = ''
-              cp ${nordHighlight} templates/assets/highlight/highlight.min.css
-              cp ${highlightJs} templates/assets/highlight/highlight.min.js
-              cp ${highlightJsNix} templates/assets/highlight/nix.min.js
-              echo "" >> templates/assets/water.css
-              cat ${nordUi} >> templates/assets/water.css
-              sed -i "s#<option value=\"auto\">#<option value=\"auto\" selected>#" templates/index.html
-              sed -i "s#highlight.min.js\"></script>#highlight.min.js\"></script><script type=\"text/javascript\" src=\"{{ args.public_path_as_str() }}/static/highlight/nix.min.js\"></script>#" templates/upload.html
-            '';
-          }
-        );
-      })
-    ];
-    services = {
-      ${service} = {
-        enable = true;
-        settings = {
-          MICROBIN_WIDE = true;
-          MICROBIN_MAX_FILE_SIZE_UNENCRYPTED_MB = 2048;
-          MICROBIN_PUBLIC_PATH = "https://${cfg.url}/";
-          MICROBIN_BIND = "127.0.0.1";
-          MICROBIN_PORT = 8069;
-          MICROBIN_HIDE_LOGO = true;
-          MICROBIN_HIGHLIGHTSYNTAX = true;
-          MICROBIN_HIDE_HEADER = true;
-          MICROBIN_HIDE_FOOTER = true;
-        };
-      }
-      // lib.attrsets.optionalAttrs (cfg.passwordFile != "") {
-        passwordFile = cfg.passwordFile;
-      };
-      cloudflared = {
-        enable = true;
-        tunnels.${cfg.cloudflared.tunnelId} = {
-          credentialsFile = cfg.cloudflared.credentialsFile;
-          default = "http_status:404";
-          ingress."${cfg.url}".service =
-            "http://${config.services.microbin.settings.MICROBIN_BIND}:${toString config.services.microbin.settings.MICROBIN_PORT}";
-        };
-      };
+    role = lib.mkOption {
+      type = lib.types.enum [
+        "client"
+        "server"
+      ];
+      default = "client";
     };
   };
-
+  config =
+    let
+      mkIfElse =
+        p: yes: no:
+        lib.mkMerge [
+          (lib.mkIf p yes)
+          (lib.mkIf (!p) no)
+        ];
+      addr = "127.0.0.1";
+      port = 8069;
+    in
+    mkIfElse (cfg.role == "client")
+      (lib.mkIf cfg.enable {
+        nixpkgs.overlays = with pkgs; [
+          (_final: prev: {
+            microbin = prev.microbin.overrideAttrs (
+              _finalAttrs: _previousAttrs: {
+                postPatch = ''
+                  cp ${nordHighlight} templates/assets/highlight/highlight.min.css
+                  cp ${highlightJs} templates/assets/highlight/highlight.min.js
+                  cp ${highlightJsNix} templates/assets/highlight/nix.min.js
+                  echo "" >> templates/assets/water.css
+                  cat ${nordUi} >> templates/assets/water.css
+                  sed -i "s#<option value=\"auto\">#<option value=\"auto\" selected>#" templates/index.html
+                  sed -i "s#highlight.min.js\"></script>#highlight.min.js\"></script><script type=\"text/javascript\" src=\"{{ args.public_path_as_str() }}/static/highlight/nix.min.js\"></script>#" templates/upload.html
+                '';
+              }
+            );
+          })
+        ];
+        services = {
+          ${service} = {
+            enable = true;
+            settings = {
+              MICROBIN_WIDE = true;
+              MICROBIN_MAX_FILE_SIZE_UNENCRYPTED_MB = 2048;
+              MICROBIN_PUBLIC_PATH = "https://${cfg.url}/";
+              MICROBIN_BIND = addr;
+              MICROBIN_PORT = toString port;
+              MICROBIN_HIDE_LOGO = true;
+              MICROBIN_HIGHLIGHTSYNTAX = true;
+              MICROBIN_HIDE_HEADER = true;
+              MICROBIN_HIDE_FOOTER = true;
+            };
+          }
+          // lib.attrsets.optionalAttrs (cfg.passwordFile != "") {
+            passwordFile = cfg.passwordFile;
+          };
+          frp.settings.proxies = [
+            {
+              name = service;
+              type = "tcp";
+              localIP = addr;
+              localPort = port;
+              remotePort = port;
+            }
+          ];
+        };
+      })
+      # server
+      {
+        services.caddy.virtualHosts."${cfg.url}" = {
+          useACMEHost = "goose.party";
+          extraConfig = ''
+            handle {
+              forward_auth 127.0.0.1:4192 {
+                uri https://login.goose.party/oauth2/auth
+                header_up X-Real-IP {remote_host}
+                @error status 401
+                handle_response @error {
+                  redir * https://login.goose.party/oauth2/start?rd={scheme}://{host}{uri}
+                }
+              }
+              reverse_proxy http://${addr}:${toString port}
+            }
+            @noauth path /p/* /static/* file/* /static/highlight/*
+            handle @noauth {
+              reverse_proxy http://${addr}:${toString port}
+            }
+          '';
+        };
+      };
 }

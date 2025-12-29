@@ -130,7 +130,7 @@ in
         };
         services.frp.settings.proxies = [
           {
-            name = "nextcloud";
+            name = service;
             type = "tcp";
             localIP = "127.0.0.1";
             localPort = 8009;
