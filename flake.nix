@@ -13,7 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     invoiceplane = {
-      url = "github:notthebee/invoiceplane-nixos";
+      url = "git+https://git.notthebe.ee/notthebee/AutoASPM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {
@@ -29,7 +29,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     autoaspm = {
-      url = "github:notthebee/AutoASPM";
+      url = "git+https://git.notthebe.ee/notthebee/AutoASPM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix = {
@@ -41,7 +41,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     adios-bot = {
-      url = "github:notthebee/adiosbot";
+      url = "git+https://git.notthebe.ee/notthebee/adiosbot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {

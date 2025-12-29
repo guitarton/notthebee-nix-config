@@ -9,15 +9,15 @@
       "locked": {
         "lastModified": 1758977554,
         "narHash": "sha256-nvRMRGF2hRFl+/NzbmRITks6po32Q1CFjZorkcT+zTE=",
-        "owner": "notthebee",
-        "repo": "adiosbot",
+        "ref": "refs/heads/main",
         "rev": "aeacc0bcbcd2c185674e6d4cafc72861d2044122",
-        "type": "github"
+        "revCount": 23,
+        "type": "git",
+        "url": "https://git.notthebe.ee/notthebee/adiosbot"
       },
       "original": {
-        "owner": "notthebee",
-        "repo": "adiosbot",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.notthebe.ee/notthebee/adiosbot"
       }
     },
     "agenix": {
@@ -76,15 +76,15 @@
       "locked": {
         "lastModified": 1759050207,
         "narHash": "sha256-WnEKYqj0xs92DZscGVMmLytHOQlUWg3ZtZRdgCoTgQw=",
-        "owner": "notthebee",
-        "repo": "AutoASPM",
+        "ref": "refs/heads/main",
         "rev": "0c73e0ed98e7bb3f6854bab9505e79a7f61654bd",
-        "type": "github"
+        "revCount": 10,
+        "type": "git",
+        "url": "https://git.notthebe.ee/notthebee/AutoASPM"
       },
       "original": {
-        "owner": "notthebee",
-        "repo": "AutoASPM",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.notthebe.ee/notthebee/AutoASPM"
       }
     },
     "darwin": {
@@ -256,17 +256,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1764960373,
-        "narHash": "sha256-wCqknTb1g3isa7/PAHvPmPf+M4n+V8FL+TEM+4A0HyU=",
-        "owner": "notthebee",
-        "repo": "invoiceplane-nixos",
-        "rev": "429b7b76f924a26cf5730afb501f09a5600b26bf",
-        "type": "github"
+        "lastModified": 1759050207,
+        "narHash": "sha256-WnEKYqj0xs92DZscGVMmLytHOQlUWg3ZtZRdgCoTgQw=",
+        "ref": "refs/heads/main",
+        "rev": "0c73e0ed98e7bb3f6854bab9505e79a7f61654bd",
+        "revCount": 10,
+        "type": "git",
+        "url": "https://git.notthebe.ee/notthebee/AutoASPM"
       },
       "original": {
-        "owner": "notthebee",
-        "repo": "invoiceplane-nixos",
-        "type": "github"
+        "type": "git",
+        "url": "https://git.notthebe.ee/notthebee/AutoASPM"
       }
     },
     "ixx": {
