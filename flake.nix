@@ -3,6 +3,9 @@
     nixpkgs = {
       url = "github:nixos/nixpkgs/nixos-25.11";
     };
+    nixpkgs-d351 = {
+      url = "github:nixos/nixpkgs/d351d0653aeb7877273920cd3e823994e7579b0b";
+    };
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
@@ -38,7 +41,7 @@
     };
     nix-darwin = {
       url = "github:LnL7/nix-darwin/nix-darwin-25.11";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-d351";
     };
     adios-bot = {
       url = "git+https://git.notthebe.ee/notthebee/adiosbot";
