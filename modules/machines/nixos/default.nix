@@ -14,8 +14,11 @@ let
     home-manager.users.notthebee.imports = [
       self.inputs.agenix.homeManagerModules.default
       self.inputs.nix-index-database.homeModules.nix-index
+      self.inputs.nixvim.homeModules.nixvim
       ../../users/notthebee/dots.nix
       ../../users/notthebee/age.nix
+      ../../dots/tmux
+      ../../dots/nvim
     ]
     ++ extraImports;
     home-manager.backupFileExtension = "bak";
@@ -29,6 +32,9 @@ in
       nixpkgsMap = {
         maya = "-unstable";
       };
+      systemArchMap = {
+        mona = "aarch64-linux";
+      };
       myNixosSystem =
         name: self.inputs."nixpkgs${lib.attrsets.attrByPath [ name ] "" nixpkgsMap}".lib.nixosSystem;
     in
@@ -37,7 +43,7 @@ in
         name:
         lib.nameValuePair name (
           (myNixosSystem name) {
-            system = "x86_64-linux";
+            system = lib.attrsets.attrByPath [ name ] "x86_64-linux" systemArchMap;
             specialArgs = {
               inherit (self) inputs;
               self = {

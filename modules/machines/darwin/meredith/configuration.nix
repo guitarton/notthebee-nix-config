@@ -43,6 +43,7 @@
       "mattermost"
       "jitsi-meet"
       "anki"
+      "selfcontrol"
     ];
     taps = [
       "hashicorp/tap"

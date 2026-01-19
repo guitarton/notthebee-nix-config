@@ -14,9 +14,27 @@ let
   ];
 in
 {
-  services.prometheus.exporters.shellyplug.targets = [
-    "192.168.178.71"
-  ];
+  services.prometheus.exporters = {
+    shellyplug = {
+      enable = true;
+      shellyplug.targets = [
+        "192.168.178.71"
+      ];
+    };
+    systemd = {
+      enable = true;
+      openFirewall = false;
+    };
+    node = {
+      enable = true;
+      openFirewall = false;
+    };
+    smartctl = {
+      enable = true;
+      openFirewall = false;
+    };
+  };
+
   boot.kernelModules = [ "nct6775" ];
   hardware.cpu.intel.updateMicrocode = true;
   hardware.enableRedistributableFirmware = true;

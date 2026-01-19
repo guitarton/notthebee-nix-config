@@ -16,9 +16,27 @@ let
   ];
 in
 {
-  services.prometheus.exporters.shellyplug.targets = [
-    "192.168.32.4"
-  ];
+  services.prometheus.exporters = {
+    shellyplug = {
+      enable = true;
+      shellyplug.targets = [
+        "192.168.32.4"
+      ];
+    };
+    systemd = {
+      enable = true;
+      openFirewall = false;
+    };
+    node = {
+      enable = true;
+      openFirewall = false;
+    };
+    smartctl = {
+      enable = true;
+      openFirewall = false;
+    };
+  };
+
   services.udev.extraRules = ''
     SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="68:05:ca:39:92:d8", ATTR{type}=="1", NAME="lan0"
     SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{address}=="68:05:ca:39:92:d9", ATTR{type}=="1", NAME="lan1"
