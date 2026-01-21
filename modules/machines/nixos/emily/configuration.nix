@@ -19,7 +19,7 @@ in
   services.prometheus.exporters = {
     shellyplug = {
       enable = true;
-      shellyplug.targets = [
+      targets = [
         "192.168.32.4"
       ];
     };

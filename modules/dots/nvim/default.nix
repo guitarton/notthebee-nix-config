@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   ...
 }:
 {
@@ -47,15 +48,7 @@
       '';
       inlayHints.enable = true;
       servers = {
-        ansiblels = {
-          enable = true;
-          package = pkgs.callPackage ./ansible-language-server/package.nix { };
-          config = {
-            settings.ansible = {
-              useFullyQualifiedCollectionNames = true;
-            };
-          };
-        };
+
         bashls.enable = true;
         docker_language_server.enable = true;
         emmet_language_server.enable = true;
@@ -78,6 +71,17 @@
         #tofu_ls.enable = true;
         ts_ls.enable = true;
         yamlls.enable = true;
+      }
+      // lib.attrsets.optionalAttrs (pkgs.stdenv.hostPlatform.system == "aarch64-darwin") {
+        ansiblels = {
+          enable = true;
+          package = pkgs.callPackage ./ansible-language-server/package.nix { };
+          config = {
+            settings.ansible = {
+              useFullyQualifiedCollectionNames = true;
+            };
+          };
+        };
       };
     };
     plugins = {
@@ -389,43 +393,43 @@
       "suda#nopass" = 1;
     };
     extraConfigLua = ''
-      vim.api.nvim_set_hl(0, "MatchParen", { bg="#4c566a", fg="#88c0d0" })
-      local _border = "rounded"
+        vim.api.nvim_set_hl(0, "MatchParen", { bg="#4c566a", fg="#88c0d0" })
+        local _border = "rounded"
 
-      vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-        vim.lsp.handlers.hover, {
+        vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
+          vim.lsp.handlers.hover, {
+            border = _border
+          }
+        )
+
+        vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
+          vim.lsp.handlers.signature_help, {
+            border = _border
+          }
+        )
+
+        vim.diagnostic.config{
+          float={border=_border}
+        };
+
+        require('lspconfig.ui.windows').default_options = {
           border = _border
         }
-      )
 
-      vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
-        vim.lsp.handlers.signature_help, {
-          border = _border
+        require('telescope').setup{
+          defaults = {
+            vimgrep_arguments = {
+              'rg',
+              '--color=never',
+              '--no-heading',
+              '--with-filename',
+              '--line-number',
+              '--column',
+              '--smart-case',
+              '--hidden',
+            },
         }
-      )
-
-      vim.diagnostic.config{
-        float={border=_border}
-      };
-
-      require('lspconfig.ui.windows').default_options = {
-        border = _border
       }
-
-      require('telescope').setup{
-        defaults = {
-          vimgrep_arguments = {
-            'rg',
-            '--color=never',
-            '--no-heading',
-            '--with-filename',
-            '--line-number',
-            '--column',
-            '--smart-case',
-            '--hidden',
-          },
-      }
-    }
     '';
     extraConfigVim = ''
       set undofile
