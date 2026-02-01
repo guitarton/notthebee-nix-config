@@ -106,6 +106,7 @@
     nixfmt-rfc-style
     opentofu
     thunderbird
+    jujutsu
   ];
 
   system.stateVersion = 4;
