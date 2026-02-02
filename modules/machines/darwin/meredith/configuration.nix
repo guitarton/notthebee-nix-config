@@ -101,12 +101,10 @@
     nss
     nss.tools
     mkcert
-    karabiner-elements
     devenv
     nixfmt-rfc-style
     opentofu
     thunderbird
-    jujutsu
   ];
 
   system.stateVersion = 4;
