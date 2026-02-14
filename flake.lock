@@ -54,11 +54,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1770798005,
-        "narHash": "sha256-xV5zuFxjyKj4SyQ1jrGiTlgeJAWFW2+ACZVOAhBOblA=",
+        "lastModified": 1770991979,
+        "narHash": "sha256-C0vqlJJitOj3AlF2kIQkqtVN0YcdIBzJfpWaY8NLBwY=",
         "owner": "Tenzer",
         "repo": "alga",
-        "rev": "ee8c4cf058bda21457938fecbb3d8ee98153e361",
+        "rev": "0f7ff8e10d802f5fd6ac97468293154919b3a467",
         "type": "github"
       },
       "original": {
@@ -232,11 +232,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1770936159,
-        "narHash": "sha256-INksKY2oo1hDNrDYh0r+uK0Fd4hBxkQwD4qQAl8lYyg=",
+        "lastModified": 1771037579,
+        "narHash": "sha256-NX5XuhGcsmk0oEII2PEtMRgvh2KaAv3/WWQsOpxAgR4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "9bdb6938109884cb8b6a79ab79ba18e7b585a881",
+        "rev": "05e6dc0f6ed936f918cb6f0f21f1dad1e4c53150",
         "type": "github"
       },
       "original": {
