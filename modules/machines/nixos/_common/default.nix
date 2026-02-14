@@ -9,16 +9,15 @@
 
   programs.ssh =
     let
-      spencerAddress = lib.removeSuffix "/24" config.homelab.networks.external.spencer.v4.address;
+      gitAddress = "git.notthebe.ee";
     in
     {
       knownHosts = {
-        "[${spencerAddress}]:69".publicKey =
+        "[${gitAddress}]:69".publicKey =
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILWsWVmk8Zozdap4MlAe5rf7wfR3k3FaawnlUUclBENC";
       };
       extraConfig = ''
-        Host git.notthebe.ee
-          HostName ${spencerAddress}
+        Host ${gitAddress}
           IdentityFile /persist/ssh/ssh_host_ed25519_key
           IdentitiesOnly yes
           User forgejo
