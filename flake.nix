@@ -36,6 +36,10 @@
       url = "git+https://git.notthebe.ee/notthebee/AutoASPM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    fmatrix = {
+      url = "github:zerw0/fmatrix/743a0751dfb9b97cba7db8283766a4410d565c3e";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";

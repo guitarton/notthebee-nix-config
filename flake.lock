@@ -204,6 +204,27 @@
         "type": "github"
       }
     },
+    "fmatrix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1771172395,
+        "narHash": "sha256-Ggyg2unbZ+kJf+jataitUNUjs8zEL1UFGCZR1RErrLI=",
+        "owner": "zerw0",
+        "repo": "fmatrix",
+        "rev": "743a0751dfb9b97cba7db8283766a4410d565c3e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zerw0",
+        "repo": "fmatrix",
+        "rev": "743a0751dfb9b97cba7db8283766a4410d565c3e",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -587,6 +608,7 @@
         "alga": "alga",
         "autoaspm": "autoaspm",
         "flake-parts": "flake-parts",
+        "fmatrix": "fmatrix",
         "home-manager": "home-manager_2",
         "home-manager-unstable": "home-manager-unstable",
         "invoiceplane": "invoiceplane",
@@ -605,11 +627,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1767001202,
-        "narHash": "sha256-bilGWLzKCHrWGTfgXJ2UbgJO6aZNYelTztD16RrZxn4=",
+        "lastModified": 1771167009,
+        "narHash": "sha256-m0yUx3UKmyq8UTsVHg4lrBVoqGs0g8yKZsZgDtGaIw8=",
         "ref": "refs/heads/main",
-        "rev": "e834973d19c6b899ba3974940277322a76f8781b",
-        "revCount": 112,
+        "rev": "f18d89b68c1171dab8ecd7e6bf128ddfab0e56b9",
+        "revCount": 113,
         "type": "git",
         "url": "ssh://forgejo@git.notthebe.ee:69/notthebee/nix-private.git"
       },

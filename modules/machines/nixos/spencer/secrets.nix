@@ -30,6 +30,7 @@
       group = lib.mkForce "forgejo";
       mode = "0440";
     };
+    fmatrixSecretsFile.file = "${inputs.secrets}/fmatrixSecretsFile.age";
     cloudflareDnsApiCredentialsNotthebee.file = "${inputs.secrets}/cloudflareDnsApiCredentialsNotthebee.age";
   };
 }
