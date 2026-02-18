@@ -211,17 +211,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1771172395,
-        "narHash": "sha256-Ggyg2unbZ+kJf+jataitUNUjs8zEL1UFGCZR1RErrLI=",
+        "lastModified": 1771363283,
+        "narHash": "sha256-8lx6rKsy8wQLyLXYTJiHHME8Mj6QfAGYUyUKVsIw8Aw=",
         "owner": "zerw0",
         "repo": "fmatrix",
-        "rev": "743a0751dfb9b97cba7db8283766a4410d565c3e",
+        "rev": "0d10958336d6d5bd77a303adb65b6cc8fd29a85d",
         "type": "github"
       },
       "original": {
         "owner": "zerw0",
         "repo": "fmatrix",
-        "rev": "743a0751dfb9b97cba7db8283766a4410d565c3e",
+        "rev": "0d10958336d6d5bd77a303adb65b6cc8fd29a85d",
         "type": "github"
       }
     },

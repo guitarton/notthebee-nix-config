@@ -37,7 +37,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     fmatrix = {
-      url = "github:zerw0/fmatrix/743a0751dfb9b97cba7db8283766a4410d565c3e";
+      url = "github:zerw0/fmatrix/0d10958336d6d5bd77a303adb65b6cc8fd29a85d";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix = {
