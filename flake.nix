@@ -6,7 +6,7 @@
     nixpkgs-d351 = {
       url = "github:nixos/nixpkgs/d351d0653aeb7877273920cd3e823994e7579b0b";
     };
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable-small";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -37,7 +37,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     fmatrix = {
-      url = "github:zerw0/fmatrix/0d10958336d6d5bd77a303adb65b6cc8fd29a85d";
+      url = "github:zerw0/fmatrix/dd859e33117f78e4042204022d57bd671111d852";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix = {

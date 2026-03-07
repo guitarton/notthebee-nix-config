@@ -26,19 +26,6 @@
         environmentFile = config.homelab.cloudflare.dnsCredentialsFile;
       };
     };
-  services.fmatrix =
-    let
-      url = config.homelab.baseDomain;
-    in
-    {
-      enable = true;
-      matrix = {
-        homeserver = "https://${config.homelab.services.matrix.url}";
-        userId = "@fmbot:${url}";
-      };
-      settings.autoJoinRooms = [ "#music:${url}" ];
-      secretsFile = config.age.secrets.fmatrixSecretsFile.path;
-    };
   homelab = {
     baseDomain = "notthebe.ee";
     cloudflare.dnsCredentialsFile = config.age.secrets.cloudflareDnsApiCredentialsNotthebee.path;

@@ -5,6 +5,7 @@
   ...
 }:
 let
+  providers = builtins.toFile "providers.json" (builtins.readFile ./providers.json);
   service = "matrix";
   cfg = config.homelab.services.${service};
   hl = config.homelab;
@@ -150,6 +151,10 @@ in
           msc3266_enabled = true;
         };
         max_event_delay_duration = "24h";
+        oembed = {
+          additional_providers = [ providers ];
+          disable_default_providers = false;
+        };
         listeners = [
           {
             port = 8008;

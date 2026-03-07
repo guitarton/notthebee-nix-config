@@ -5,6 +5,9 @@
   ...
 }:
 let
+  service = "slskd";
+  hl = config.homelab;
+  cfg = hl.services.${service};
   settingsFormat = pkgs.formats.yaml { };
   beet-wrapped = pkgs.writeScriptBin "beet-wrapped" ''
     sudo -u share BEETSDIR=/var/lib/slskd-import-files ${lib.getExe pkgs.beets} -c ${config.homelab.services.slskd.beetsConfigFile} "$@"
@@ -84,7 +87,7 @@ let
   };
 in
 {
-  config = {
+  config = lib.mkIf cfg.enable {
     homelab.services.slskd.beetsConfigFile = settingsFormat.generate "beets.yaml" beetsConfig;
     environment.systemPackages = [ beet-wrapped ];
   };
