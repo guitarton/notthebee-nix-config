@@ -72,6 +72,7 @@
     colima
     docker
     docker-compose
+    docker-buildx
     utm
     wget
     git-crypt
@@ -105,6 +106,10 @@
     nixfmt-rfc-style
     opentofu
     thunderbird
+    ddev
+    kubectl
+    kustomize
+    fluxcd
   ];
 
   system.stateVersion = 4;
