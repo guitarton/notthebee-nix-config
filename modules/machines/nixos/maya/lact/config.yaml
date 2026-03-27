@@ -15,4 +15,4 @@ gpus:
       target_temperature: 80
     power_cap: 310.0
     performance_level: auto
-    voltage_offset: -50
+    voltage_offset: 0
