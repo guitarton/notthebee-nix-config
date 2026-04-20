@@ -45,12 +45,8 @@
       "anki"
       "selfcontrol"
     ];
-    taps = [
-      "hashicorp/tap"
-    ];
     brews = [
       "pulumi"
-      "packer"
     ];
   };
   environment.systemPackages = with pkgs; [
@@ -110,6 +106,7 @@
     kubectl
     kustomize
     fluxcd
+    packer
   ];
 
   system.stateVersion = 4;
