@@ -51,11 +51,6 @@
         registrationSecretFile = config.age.secrets.matrixRegistrationSecret.path;
         enable = true;
       };
-
-      plausible = {
-        enable = true;
-        secretKeybaseFile = config.age.secrets.plausibleSecretKeybaseFile.path;
-      };
     };
   };
 }

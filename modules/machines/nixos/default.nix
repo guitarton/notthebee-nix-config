@@ -14,11 +14,11 @@ let
     home-manager.users.notthebee.imports = [
       self.inputs.agenix.homeManagerModules.default
       self.inputs.nix-index-database.homeModules.nix-index
-      self.inputs.nixvim.homeModules.nixvim
+      #self.inputs.nixvim.homeModules.nixvim
       ../../users/notthebee/dots.nix
       ../../users/notthebee/age.nix
       ../../dots/tmux
-      ../../dots/nvim
+      #../../dots/nvim
     ]
     ++ extraImports;
     home-manager.backupFileExtension = "bak";
