@@ -49,7 +49,7 @@ in
     };
   };
   config = lib.mkIf cfg.enable {
-    services.invoiceplane-beta = {
+    services.invoiceplane = {
       sites.${cfg.url} = {
         invoiceTemplates =
           let
