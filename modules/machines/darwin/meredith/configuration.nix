@@ -44,6 +44,7 @@
       "jitsi-meet"
       "anki"
       "selfcontrol"
+      "claude"
     ];
     brews = [
       "pulumi"
@@ -107,6 +108,7 @@
     kustomize
     fluxcd
     packer
+    claude-cli
   ];
 
   system.stateVersion = 4;
