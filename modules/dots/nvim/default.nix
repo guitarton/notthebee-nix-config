@@ -48,7 +48,6 @@
       '';
       inlayHints.enable = true;
       servers = {
-
         bashls.enable = true;
         docker_language_server.enable = true;
         emmet_language_server.enable = true;

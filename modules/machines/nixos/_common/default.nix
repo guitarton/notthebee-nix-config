@@ -27,6 +27,10 @@
 
   system.stateVersion = "22.11";
 
+  services.ntp = {
+    enable = true;
+  };
+
   nix.gc.automatic = true;
   systemd.services.nixos-upgrade.preStart = ''
     cd /etc/nixos
