@@ -47,7 +47,7 @@ in
         let
           common = {
             auth.tokenSource.type = "file";
-            auth.tokenSource.file.path = "/run/credentials/frp.service/frpToken";
+            auth.tokenSource.file.path = "/run/credentials/frp-${config.networking.hostName}.service/frpToken";
           };
         in
         if (config.networking.hostName == cfg.frp.serverHostname) then
