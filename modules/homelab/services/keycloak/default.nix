@@ -80,6 +80,10 @@ in
           enable = true;
           keyFile = cfg.oauth2ProxyEnvFile;
           reverseProxy = true;
+          trustedProxyIP = [
+            "127.0.0.1"
+            "::1"
+          ];
           provider = "keycloak-oidc";
           oidcIssuerUrl = "https://${cfg.url}/realms/master";
           cookie = {
@@ -118,7 +122,7 @@ in
             http-enabled = true;
           };
         };
-        services.frp.settings.proxies = [
+        services.frp.instances.${config.networking.hostName}.settings.proxies = [
           {
             name = service;
             type = "tcp";

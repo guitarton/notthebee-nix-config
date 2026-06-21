@@ -38,9 +38,9 @@ in
     ++ (lib.optionals (
       config.networking.hostName == cfg.frp.serverHostname && config.homelab.frp.enable
     ) [ 7000 ]);
-    systemd.services.frp.serviceConfig.LoadCredential =
+    systemd.services."frp-${config.networking.hostName}".serviceConfig.LoadCredential =
       lib.mkIf config.homelab.frp.enable "frpToken:${cfg.frp.tokenFile}";
-    services.frp = lib.mkIf config.homelab.frp.enable {
+    services.frp.instances.${config.networking.hostName} = lib.mkIf config.homelab.frp.enable {
       enable = true;
       role = if (config.networking.hostName == cfg.frp.serverHostname) then "server" else "client";
       settings =

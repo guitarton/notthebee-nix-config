@@ -77,7 +77,7 @@ in
             DISABLE_LOCAL_AUTH = "true";
           };
         };
-        services.frp.settings.proxies = [
+        services.frp.instances.${config.networking.hostName}.settings.proxies = [
           {
             name = service;
             type = "tcp";

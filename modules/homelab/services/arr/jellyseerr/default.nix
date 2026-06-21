@@ -22,7 +22,7 @@ in
       type = lib.types.port;
       default = 5055;
     };
-    package = lib.mkPackageOption pkgs "jellyseerr" { };
+    package = lib.mkPackageOption pkgs "seerr" { };
     homepage.name = lib.mkOption {
       type = lib.types.str;
       default = "Jellyseerr";
@@ -41,7 +41,7 @@ in
     };
   };
   config = lib.mkIf cfg.enable {
-    services.${service} = {
+    services.seerr = {
       enable = true;
       port = cfg.port;
       package = cfg.package;

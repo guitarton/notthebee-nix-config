@@ -19,6 +19,7 @@
 
   programs.nixvim = {
     enable = true;
+    nixpkgs.useGlobalPackages = true;
     colorschemes.nord = {
       enable = true;
       settings = {

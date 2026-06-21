@@ -21,7 +21,7 @@
       cleanup = "uninstall";
       upgrade = true;
     };
-    brewPrefix = "/opt/homebrew/bin";
+    prefix = "/opt/homebrew";
     caskArgs = {
       no_quarantine = true;
     };
@@ -107,6 +107,7 @@
     kustomize
     fluxcd
     packer
+    uv
   ];
 
   system.stateVersion = 4;
