@@ -9,10 +9,10 @@ let
   lan = hl.networks.local.lan;
   emilyIPAddress = lan.reservations.emily.Address;
   hardDrives = [
-    "/dev/disk/by-label/Data1"
-    "/dev/disk/by-label/Data2"
-    "/dev/disk/by-label/Data3"
-    "/dev/disk/by-label/Parity1"
+    "/dev/disk/by-id/ata-ST16000NM000J-2TW103_ZR5EWJX6"
+    "/dev/disk/by-id/ata-ST16000NM000J-2TW103_ZR5EX2NB"
+    "/dev/disk/by-id/ata-ST16000NM000J-2TW103_ZR701CN1"
+    "/dev/disk/by-id/ata-ST16000NM000J-2TW103_ZRS002EF"
   ];
 in
 {
@@ -60,15 +60,18 @@ in
   };
   boot = {
     zfs.forceImportRoot = true;
+    extraModulePackages = with config.boot.kernelPackages; [ it87 ];
     kernelParams = [
       "pcie_aspm=force"
       "consoleblank=60"
       "acpi_enforce_resources=lax"
       "nvme_core.default_ps_max_latency_us=50000"
+      "it87.force_id=0x8623"
     ];
     kernelModules = [
       "coretemp"
       "jc42"
+      "it87"
       "lm78"
       "f71882fg"
     ];
@@ -178,7 +181,7 @@ in
     settings = {
       harddrives = {
         disks = hardDrives;
-        pwmPaths = [ "/sys/class/hwmon/hwmon2/device/pwm2:50:50" ];
+        pwmPaths = [ "/sys/class/hwmon/hwmon5/pwm2:50:50" ];
         extraArgs = [
           "-i 30sec"
         ];
