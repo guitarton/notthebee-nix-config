@@ -21,6 +21,14 @@ in
       type = lib.types.str;
       default = "Grafana";
     };
+    secretKeyFile = lib.mkOption {
+      type = lib.types.str;
+      example = lib.literalExpression ''
+        pkgs.writeText "key.txt" '''
+          aff769ceaae66feee18ac9c277ced28df82e70a51866a54c4c971e01bbc45c19
+        '''
+      '';
+    };
     homepage.description = lib.mkOption {
       type = lib.types.str;
       default = "Platform for data analytics and monitoring";
@@ -41,6 +49,7 @@ in
         enable = true;
       };
       settings = {
+        security.secret_key = "$__file{${cfg.secretKeyFile}}";
         server = {
           http_addr = "127.0.0.1";
           http_port = 3000;

@@ -62,7 +62,10 @@
       homeassistant.enable = true;
       raspberrymatic.enable = true;
       uptime-kuma.enable = true;
-      grafana.enable = true;
+      grafana = {
+        secretKeyFile = config.age.secrets.grafanaSecretKeyFile.path;
+        enable = true;
+      };
       prometheus = {
         enable = true;
         scrapeTargets = lib.lists.forEach [ "smartctl" "node" "systemd" "shellyplug" ] (exporter: {

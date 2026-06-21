@@ -29,6 +29,7 @@
 
   nixpkgs.config.permittedInsecurePackages = [
     "python3.13-beets-2.5.1"
+    "intel-media-sdk-23.2.2"
   ];
 
   services.ntp = {
